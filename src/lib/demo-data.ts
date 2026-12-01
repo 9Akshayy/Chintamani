@@ -320,8 +320,8 @@ export const INITIAL_SITE_SETTINGS: SiteSettingsConfig = {
   currency: "INR",
   country: "India",
   timezone: "Asia/Kolkata",
-  phone: "+91 98765 43210",
-  whatsappNumber: "919876543210",
+  phone: "+91 84460 88898",
+  whatsappNumber: "918446088898",
   email: "care@chintamanijewellers.example",
   address:
     "Shop No. 6, Bhairvnath Trust / Samarath Heights (Configurable in Admin), Kedgaon, Ahilyanagar, Maharashtra 414005",
@@ -1344,7 +1344,7 @@ export const INITIAL_STORES: DemoStoreLocation[] = [
     city: "Ahilyanagar",
     state: "Maharashtra",
     pinCode: "414005",
-    phone: "+91 98765 43210",
+    phone: "+91 84460 88898",
     email: "care@chintamanijewellers.example",
     openingHours: "Mon – Sun: 10:30 AM – 8:30 PM (Closed on Tuesdays if applicable)",
     mapEmbedUrl:

@@ -95,7 +95,7 @@ function createInitialDb(): StoreDatabase {
         id: "user-admin-1",
         name: "Store Administrator",
         email: adminEmail.toLowerCase(),
-        phone: "+91 98765 43210",
+        phone: "+91 84460 88898",
         passwordHash: adminHash,
         role: "SUPER_ADMIN",
         isActive: true,

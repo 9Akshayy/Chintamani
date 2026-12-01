@@ -27,7 +27,7 @@ async function main() {
     create: {
       name: "Store Administrator",
       email: adminEmail.toLowerCase(),
-      phone: "+91 98765 43210",
+      phone: "+91 84460 88898",
       passwordHash: await bcrypt.hash(adminPassword, 12),
       role: "SUPER_ADMIN",
       adminProfile: {
