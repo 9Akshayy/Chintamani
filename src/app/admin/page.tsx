@@ -108,6 +108,7 @@ export default function AdminPage() {
 
   // New Banner form
   const [banHeadline, setBanHeadline] = useState("");
+  const [banImageUrl, setBanImageUrl] = useState("/images/hero-royal-bride.jpg");
   const [banCtaLink, setBanCtaLink] = useState("/jewellery");
 
   // Settings form
@@ -293,11 +294,30 @@ export default function AdminPage() {
       body: JSON.stringify({
         title: banHeadline,
         headline: banHeadline,
+        desktopImageUrl: banImageUrl,
         ctaLink: banCtaLink,
       }),
     });
     setBanHeadline("");
     showToast("Promotional banner added");
+    await loadOverview();
+  }
+
+  async function handleToggleBanner(id: string, isActive: boolean) {
+    await fetch("/api/admin/banners", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, isActive }),
+    });
+    showToast(isActive ? "Banner enabled" : "Banner disabled");
+    await loadOverview();
+  }
+
+  async function handleDeleteBanner(id: string) {
+    await fetch(`/api/admin/banners?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+    showToast("Banner removed");
     await loadOverview();
   }
 
@@ -827,13 +847,20 @@ export default function AdminPage() {
         {/* BANNERS TAB */}
         {tab === "banners" && (
           <div className="rounded-2xl border border-[#EFE8DC] bg-white p-6 space-y-5">
-            <form onSubmit={handleCreateBanner} className="flex flex-wrap gap-2">
+            <form onSubmit={handleCreateBanner} className="grid gap-2.5 sm:grid-cols-4">
               <input
                 required
                 value={banHeadline}
                 onChange={(e) => setBanHeadline(e.target.value)}
                 placeholder="Banner Headline"
-                className="flex-1 rounded-xl border border-[#EFE8DC] px-4 py-2 text-sm"
+                className="rounded-xl border border-[#EFE8DC] px-4 py-2 text-sm"
+              />
+              <input
+                required
+                value={banImageUrl}
+                onChange={(e) => setBanImageUrl(e.target.value)}
+                placeholder="Image URL (/images/hero-royal-bride.jpg)"
+                className="rounded-xl border border-[#EFE8DC] px-4 py-2 text-sm"
               />
               <input
                 required
@@ -844,24 +871,50 @@ export default function AdminPage() {
               />
               <button
                 type="submit"
-                className="rounded-full bg-[#221F1B] px-5 py-2 text-xs font-semibold text-white"
+                className="rounded-full bg-[#221F1B] px-5 py-2 text-xs font-semibold text-white hover:bg-[#A67C42]"
               >
-                Add Banner
+                Add Banner Slide
               </button>
             </form>
             <div className="space-y-3">
               {data.banners.map((b) => (
                 <div
                   key={b.id}
-                  className="flex items-center justify-between rounded-xl border border-[#EFE8DC] p-4 text-sm"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#EFE8DC] p-3 text-sm"
                 >
-                  <div>
-                    <div className="font-semibold">{b.headline}</div>
-                    <div className="text-xs text-[#6A6258]">{b.ctaLink}</div>
+                  <div className="flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={b.desktopImageUrl}
+                      alt={b.headline}
+                      className="h-14 w-24 rounded-lg object-cover border border-[#EFE8DC]"
+                    />
+                    <div>
+                      <div className="font-semibold">{b.headline}</div>
+                      <div className="text-xs text-[#6A6258]">{b.ctaLink}</div>
+                    </div>
                   </div>
-                  <span className="text-xs font-medium text-emerald-700">
-                    {b.isActive ? "Active" : "Disabled"}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleBanner(b.id, !b.isActive)}
+                      className={`rounded-full px-3 py-1 text-xs font-medium ${
+                        b.isActive
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-[#FAF7F2] text-[#6A6258]"
+                      }`}
+                    >
+                      {b.isActive ? "Active" : "Disabled"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteBanner(b.id)}
+                      className="text-red-600 hover:text-red-800 p-1"
+                      aria-label="Delete banner"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

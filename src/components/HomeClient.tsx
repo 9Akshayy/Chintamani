@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowDownRight,
@@ -98,10 +98,38 @@ export function HomeClient({
   store,
 }: HomeClientProps) {
   const [bannerIndex, setBannerIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<string | null>(null);
 
-  const activeBanner = banners[bannerIndex] || banners[0];
+  useEffect(() => {
+    if (banners.length <= 1 || isPaused) return;
+    const timer = setInterval(() => {
+      setBannerIndex((prev) => (prev + 1) % banners.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [banners.length, isPaused]);
+
+  function handleTouchStart(e: React.TouchEvent) {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+    setIsPaused(true);
+  }
+
+  function handleTouchEnd(e: React.TouchEvent) {
+    const startX = touchStartX.current;
+    const endX = e.changedTouches[0]?.clientX ?? null;
+    if (startX !== null && endX !== null && banners.length > 1) {
+      const delta = startX - endX;
+      if (delta > 45) {
+        setBannerIndex((prev) => (prev + 1) % banners.length);
+      } else if (delta < -45) {
+        setBannerIndex((prev) => (prev - 1 + banners.length) % banners.length);
+      }
+    }
+    touchStartX.current = null;
+    setIsPaused(false);
+  }
 
   async function handleNewsletter(e: React.FormEvent) {
     e.preventDefault();
@@ -122,22 +150,74 @@ export function HomeClient({
 
   return (
     <div className="bg-white pb-14 lg:pb-0">
-      {/* SECTION 1: FULL-WIDTH ROUNDED HERO BANNER CAROUSEL */}
-      {activeBanner && (
+      {/* SECTION 1: FULL-WIDTH AUTO-SLIDING HERO BANNER CAROUSEL */}
+      {banners.length > 0 && (
         <section className="bg-[#FAF7F2] pt-2 sm:pt-3 pb-3 sm:pb-4">
           <div className="mx-auto max-w-7xl px-2.5 sm:px-4">
-            <div className="relative h-[280px] sm:h-[420px] lg:h-[500px] w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={activeBanner.desktopImageUrl}
-                alt={activeBanner.headline}
-                className="h-full w-full object-cover object-center transition-all duration-700"
-              />
+            <div
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="relative h-[280px] sm:h-[420px] lg:h-[500px] w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-sm"
+            >
+              {/* Horizontal Sliding Track */}
+              <div
+                className="flex h-full w-full transition-transform duration-700 ease-out"
+                style={{ transform: `translateX(-${bannerIndex * 100}%)` }}
+              >
+                {banners.map((banner, idx) => (
+                  <div
+                    key={banner.id}
+                    className="relative h-full w-full shrink-0"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={banner.desktopImageUrl}
+                      alt={banner.headline}
+                      className="h-full w-full object-cover object-center"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
 
-              {/* Gradient for readable caption */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                    <div className="absolute bottom-7 left-4 right-4 sm:bottom-11 sm:left-10 max-w-xl text-white">
+                      <p className="text-[9px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#F2D399]">
+                        {banner.subtitle}
+                      </p>
+                      {idx === 0 ? (
+                        <h1 className="mt-0.5 sm:mt-1 font-luxury text-xl sm:text-3xl md:text-5xl font-semibold leading-tight drop-shadow">
+                          {banner.headline}
+                        </h1>
+                      ) : (
+                        <h2 className="mt-0.5 sm:mt-1 font-luxury text-xl sm:text-3xl md:text-5xl font-semibold leading-tight drop-shadow">
+                          {banner.headline}
+                        </h2>
+                      )}
+                      <p className="mt-1 hidden sm:block text-xs sm:text-sm text-white/90 max-w-md line-clamp-2">
+                        {banner.description}
+                      </p>
+                      <div className="mt-2.5 sm:mt-3.5 flex flex-wrap items-center gap-2">
+                        <Link
+                          href={banner.ctaLink}
+                          className="inline-flex items-center gap-1 rounded-full bg-[#C59B5F] px-4 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs md:text-sm font-semibold text-white hover:bg-[#A67C42]"
+                        >
+                          {banner.ctaText}
+                          <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                        </Link>
+                        {banner.secondaryCtaText && (
+                          <Link
+                            href={banner.secondaryCtaLink || "/jewellery"}
+                            className="inline-flex items-center rounded-full border border-white/70 bg-black/30 px-4 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs md:text-sm font-semibold text-white backdrop-blur-sm hover:bg-white hover:text-[#221F1B]"
+                          >
+                            {banner.secondaryCtaText}
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
 
-              {/* Left / Right Circular Gold Arrow Controls (hidden on small touch phones, shown on sm+) */}
+              {/* Left / Right Circular Gold Arrow Controls */}
               {banners.length > 1 && (
                 <>
                   <button
@@ -147,57 +227,27 @@ export function HomeClient({
                         (prev) => (prev - 1 + banners.length) % banners.length
                       )
                     }
-                    className="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 hidden sm:flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#9A6F26]/75 text-white backdrop-blur-sm transition hover:bg-[#9A6F26]"
+                    className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#9A6F26]/75 text-white backdrop-blur-sm transition hover:bg-[#9A6F26]"
                     aria-label="Previous banner"
                   >
-                    <ChevronLeft className="h-5 w-5" />
+                    <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
                   </button>
                   <button
                     type="button"
                     onClick={() =>
                       setBannerIndex((prev) => (prev + 1) % banners.length)
                     }
-                    className="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 hidden sm:flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#9A6F26]/75 text-white backdrop-blur-sm transition hover:bg-[#9A6F26]"
+                    className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#9A6F26]/75 text-white backdrop-blur-sm transition hover:bg-[#9A6F26]"
                     aria-label="Next banner"
                   >
-                    <ChevronRight className="h-5 w-5" />
+                    <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
                   </button>
                 </>
               )}
 
-              {/* Editorial Caption & CTAs */}
-              <div className="absolute bottom-6 left-4 right-4 sm:bottom-10 sm:left-10 max-w-xl text-white">
-                <p className="text-[9px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#F2D399]">
-                  {activeBanner.subtitle}
-                </p>
-                <h1 className="mt-0.5 sm:mt-1 font-luxury text-xl sm:text-3xl md:text-5xl font-semibold leading-tight drop-shadow">
-                  {activeBanner.headline}
-                </h1>
-                <p className="mt-1 hidden sm:block text-xs sm:text-sm text-white/90 max-w-md line-clamp-2">
-                  {activeBanner.description}
-                </p>
-                <div className="mt-2.5 sm:mt-3.5 flex flex-wrap items-center gap-2">
-                  <Link
-                    href={activeBanner.ctaLink}
-                    className="inline-flex items-center gap-1 rounded-full bg-[#C59B5F] px-4 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs md:text-sm font-semibold text-white hover:bg-[#A67C42]"
-                  >
-                    {activeBanner.ctaText}
-                    <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                  </Link>
-                  {activeBanner.secondaryCtaText && (
-                    <Link
-                      href={activeBanner.secondaryCtaLink || "/jewellery"}
-                      className="inline-flex items-center rounded-full border border-white/70 bg-black/30 px-4 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs md:text-sm font-semibold text-white backdrop-blur-sm hover:bg-white hover:text-[#221F1B]"
-                    >
-                      {activeBanner.secondaryCtaText}
-                    </Link>
-                  )}
-                </div>
-              </div>
-
               {/* Centered Dot Indicators */}
               {banners.length > 1 && (
-                <div className="absolute bottom-2 sm:bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 sm:gap-2">
+                <div className="absolute bottom-2.5 sm:bottom-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 sm:gap-2">
                   {banners.map((b, idx) => (
                     <button
                       key={b.id}
