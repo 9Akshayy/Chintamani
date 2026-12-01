@@ -286,7 +286,7 @@ export function HomeClient({
                     className="h-full w-full rounded-full object-cover"
                   />
                 </div>
-                <span className="mt-1.5 text-[11px] sm:text-xs font-medium text-[#221F1B] group-hover:text-[#9A6F26] line-clamp-1">
+                <span className="mt-1.5 text-[11px] sm:text-xs leading-tight font-medium text-[#221F1B] group-hover:text-[#9A6F26] line-clamp-2">
                   {cat.name}
                 </span>
               </Link>

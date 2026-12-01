@@ -175,7 +175,7 @@ export function ProductCard({
             <span className="truncate">
               {product.metalType} • {product.purity}
             </span>
-            <span className="text-[#6A6258] ml-1 shrink-0">{product.sku}</span>
+            <span className="text-[#6A6258] ml-1 shrink-0 hidden sm:inline">{product.sku}</span>
           </div>
           <Link
             href={`/product/${product.slug}`}

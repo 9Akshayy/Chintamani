@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 import { MessageCircle, X } from "lucide-react";
 
 export function WhatsAppButton({
@@ -11,6 +12,8 @@ export function WhatsAppButton({
   businessName: string;
 }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isProductPage = pathname.startsWith("/product/");
 
   const buildLink = (text: string) => {
     const currentUrl =
@@ -21,7 +24,11 @@ export function WhatsAppButton({
   };
 
   return (
-    <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40">
+    <div
+      className={`fixed right-3 sm:right-6 z-30 ${
+        isProductPage ? "bottom-32 lg:bottom-6" : "bottom-18 lg:bottom-6"
+      }`}
+    >
       {open && (
         <div className="mb-3 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#EFE8DC] bg-white p-4 shadow-2xl">
           <div className="flex items-center justify-between border-b border-[#FAF7F2] pb-2.5">

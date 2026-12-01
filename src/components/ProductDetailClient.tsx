@@ -118,7 +118,7 @@ export function ProductDetailClient({
   )}`;
 
   return (
-    <div className="bg-white py-8 sm:py-12">
+    <div className="bg-white pt-6 pb-24 sm:py-12 lg:pb-12">
       <div className="mx-auto max-w-7xl px-4">
         {/* Breadcrumb */}
         <nav className="mb-6 text-xs text-[#6A6258] flex flex-wrap items-center gap-2">
@@ -501,7 +501,7 @@ export function ProductDetailClient({
             <h2 className="font-luxury text-3xl font-semibold text-[#221F1B] mb-6">
               You May Also Love
             </h2>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
               {related.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}

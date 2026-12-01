@@ -259,7 +259,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     >
       {children}
       {toast && (
-        <div className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#221F1B] px-5 py-2.5 text-sm font-medium text-[#FAF7F2] shadow-xl">
+        <div className="fixed top-20 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-[#221F1B] px-5 py-2.5 text-xs sm:text-sm font-medium text-[#FAF7F2] shadow-xl">
           {toast}
         </div>
       )}

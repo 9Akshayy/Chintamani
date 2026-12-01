@@ -21,7 +21,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="Mobile Navigation"
-      className="fixed bottom-0 left-0 right-0 z-40 block lg:hidden border-t border-[#EFE8DC] bg-white/95 backdrop-blur-md pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.04)]"
+      className="fixed bottom-0 left-0 right-0 z-30 block lg:hidden border-t border-[#EFE8DC] bg-white/95 backdrop-blur-md pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.04)]"
     >
       <div className="mx-auto flex h-14 max-w-md items-center justify-around px-2">
         {/* Home */}

@@ -77,23 +77,30 @@ export function Header({ settings, metalRates }: HeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#FAF7F2] shadow-sm">
+    <header
+      className={`sticky top-0 ${
+        mobileOpen ? "z-50" : "z-40"
+      } w-full bg-[#FAF7F2] shadow-sm`}
+    >
       {/* Top Gold Gradient Rate Bar */}
-      <div className="bg-gradient-to-r from-[#7A5110] via-[#A97822] to-[#6B4309] text-white text-[11px] sm:text-xs">
+      <div className="bg-gradient-to-r from-[#7A5110] via-[#A97822] to-[#6B4309] text-white text-[10.5px] sm:text-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 py-1.5 sm:py-2">
           {/* Rate display */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 font-medium truncate">
-            <Link href="/#live-rates" className="hover:underline flex items-center gap-1.5 truncate">
-              <span className="font-semibold shrink-0">Today&apos;s Rate:</span>{" "}
+          <div className="flex items-center gap-1.5 font-medium min-w-0">
+            <Link href="/#live-rates" className="hover:underline flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
+              <span className="font-semibold hidden sm:inline">Gold Rate Today:</span>
+              <span className="font-semibold sm:hidden">Gold:</span>
               {gold24k && (
-                <span className="truncate">
-                  24K {formatINR(gold24k.ratePerGram * 10)}/10g
+                <span>
+                  24K {formatINR(gold24k.ratePerGram * 10)}
+                  <span className="hidden sm:inline">/10g</span>
                 </span>
               )}
               {gold24k && gold22k && <span className="opacity-70">|</span>}
               {gold22k && (
-                <span className="truncate">
-                  22K {formatINR(gold22k.ratePerGram * 10)}/10g
+                <span>
+                  22K {formatINR(gold22k.ratePerGram * 10)}
+                  <span className="hidden sm:inline">/10g</span>
                 </span>
               )}
               {gold22k?.isDemo && (
@@ -145,7 +152,7 @@ export function Header({ settings, metalRates }: HeaderProps) {
                 alt={settings.businessName}
                 className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-contain border border-[#C59B5F]/50 bg-white p-0.5 shrink-0"
               />
-              <span className="font-luxury text-base sm:text-xl md:text-2xl font-bold tracking-wider uppercase text-[#9A6F26] leading-none truncate">
+              <span className="font-luxury text-[13px] sm:text-xl md:text-2xl font-bold tracking-wide sm:tracking-wider uppercase text-[#9A6F26] leading-tight">
                 {settings.businessName}
               </span>
             </Link>
