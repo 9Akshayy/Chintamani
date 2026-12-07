@@ -42,7 +42,40 @@ export function Header({ settings, metalRates }: HeaderProps) {
   const [searching, setSearching] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
 
+  const gold24k = metalRates.find((r) => r.metalKey === "GOLD_24KT");
   const gold22k = metalRates.find((r) => r.metalKey === "GOLD_22KT");
+  const gold18k = metalRates.find((r) => r.metalKey === "GOLD_18KT");
+  const silver999 = metalRates.find((r) => r.metalKey === "SILVER_999");
+  const platinum950 = metalRates.find((r) => r.metalKey === "PLATINUM_950");
+
+  const tickerItems = [
+    {
+      label: lang === "mr" ? "सोने २४ कॅरेट (१० ग्रॅम)" : "24KT Gold (10g)",
+      value: gold24k ? formatINR(gold24k.ratePerGram * 10) : "—",
+    },
+    {
+      label: lang === "mr" ? "सोने २२ कॅरेट (१० ग्रॅम)" : "22KT Gold (10g)",
+      value: gold22k ? formatINR(gold22k.ratePerGram * 10) : "—",
+    },
+    {
+      label: lang === "mr" ? "चांदी ९९९ (१० ग्रॅम)" : "999 Silver (10g)",
+      value: silver999 ? formatINR(silver999.ratePerGram * 10) : "—",
+    },
+    {
+      label: lang === "mr" ? "हिरे १८ कॅरेट बेस (१ ग्रॅम)" : "Diamond 18KT Base (1g)",
+      value: gold18k ? `${formatINR(gold18k.ratePerGram)} + IGI Solitaire` : "IGI Certified",
+    },
+    {
+      label: lang === "mr" ? "प्लॅटिनम ९५० (१ ग्रॅम)" : "950 Platinum (1g)",
+      value: platinum950 ? formatINR(platinum950.ratePerGram) : "—",
+    },
+    {
+      label: lang === "mr" ? "संपूर्ण भारतात विमाकृत डिलिव्हरी" : "Insured Pan-India Delivery",
+      value: settings.freeShippingEnabled
+        ? `Free above ${formatINR(settings.freeShippingThreshold)}`
+        : "Transparent Billing",
+    },
+  ];
 
   useEffect(() => {
     const trimmed = query.trim();
@@ -81,31 +114,33 @@ export function Header({ settings, metalRates }: HeaderProps) {
         mobileOpen ? "z-50" : "z-40"
       } w-full bg-[#FAF7F2] shadow-sm`}
     >
-      {/* Top Luxury Announcement & Side Rate Drawer Trigger */}
+      {/* Top Sliding Gold, Silver & Diamond Rate Ticker Line */}
       <div className="bg-gradient-to-r from-[#7A5110] via-[#A97822] to-[#6B4309] text-white text-[10.5px] sm:text-xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 py-1.5 sm:py-2">
-          <div className="flex items-center gap-2 font-medium truncate">
-            <span className="truncate">
-              {lang === "mr"
-                ? "संपूर्ण भारतात विमाकृत डिलिव्हरी • पारदर्शक वजन व घडणावळ"
-                : settings.freeShippingEnabled
-                  ? `Complimentary Insured Delivery Above ${formatINR(settings.freeShippingThreshold)} • Transparent Weight & Making`
-                  : settings.announcementBarText}
-            </span>
-          </div>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 sm:px-4 py-1.5">
+          {/* Continuous Sliding Rate Line */}
+          <button
+            type="button"
+            onClick={() => setRatesOpen(true)}
+            title={lang === "mr" ? "आजचे सविस्तर दर पहा" : "Click to inspect full metal rate sheet"}
+            className="relative flex-1 overflow-hidden text-left cursor-pointer"
+          >
+            <div className="animate-rate-marquee items-center whitespace-nowrap">
+              {[0, 1].map((dupIdx) => (
+                <div key={dupIdx} className="flex items-center gap-6 pr-6">
+                  {tickerItems.map((item) => (
+                    <span key={`${dupIdx}-${item.label}`} className="inline-flex items-center gap-1.5 font-medium">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#F5DCA8]" />
+                      <span className="text-white/85">{item.label}:</span>
+                      <span className="font-semibold text-[#FFF4D6]">{item.value}</span>
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </button>
 
-          {/* Quick links & Side Rate Drawer Button */}
-          <div className="flex items-center gap-2.5 sm:gap-4 font-medium shrink-0">
-            <button
-              type="button"
-              onClick={() => setRatesOpen(true)}
-              className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold hover:bg-white/25 transition"
-            >
-              <span>
-                {lang === "mr" ? "आजचे दर" : "Live Rates"}
-                {gold22k ? ` • 22K ${formatINR(gold22k.ratePerGram)}/g` : ""}
-              </span>
-            </button>
+          {/* Right Quick Links & Language Switcher */}
+          <div className="flex items-center gap-2.5 sm:gap-4 font-medium shrink-0 border-l border-white/20 pl-2.5 sm:pl-3">
             <Link href="/store-locator" className="hover:underline hidden md:inline">
               Store Locator
             </Link>

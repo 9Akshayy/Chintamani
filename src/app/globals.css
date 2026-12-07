@@ -58,3 +58,22 @@ body {
 .pt-safe {
   padding-top: env(safe-area-inset-top, 0px);
 }
+
+@keyframes rate-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-rate-marquee {
+  display: flex;
+  width: max-content;
+  animation: rate-marquee 32s linear infinite;
+}
+
+.animate-rate-marquee:hover {
+  animation-play-state: paused;
+}
