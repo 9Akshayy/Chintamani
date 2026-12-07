@@ -135,7 +135,7 @@ export function Header({ settings, metalRates }: HeaderProps) {
       <div className="border-b border-[#EFE8DC] bg-[#FAF7F2]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-4 py-2.5 sm:py-3">
           {/* Left: Mobile Menu + Brand Logo */}
-          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -145,21 +145,21 @@ export function Header({ settings, metalRates }: HeaderProps) {
               <Menu className="h-5 w-5" />
             </button>
 
-            <Link href="/" className="flex items-center gap-2 min-w-0">
+            <Link href="/" className="flex items-center gap-2 shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={settings.logoUrl || "/images/brand-crest.svg"}
                 alt={settings.businessName}
-                className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-contain border border-[#C59B5F]/50 bg-white p-0.5 shrink-0"
+                className="h-8 w-8 sm:h-9 sm:w-9 rounded-full object-contain border border-[#C59B5F]/50 bg-white p-0.5 shrink-0"
               />
-              <span className="font-luxury text-[13px] sm:text-xl md:text-2xl font-bold tracking-wide sm:tracking-wider uppercase text-[#9A6F26] leading-tight">
+              <span className="font-luxury text-[13px] sm:text-base xl:text-lg font-bold tracking-wide uppercase text-[#9A6F26] leading-tight whitespace-nowrap">
                 {settings.businessName}
               </span>
             </Link>
           </div>
 
           {/* Center: Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-5 text-[13px] font-medium text-[#221F1B]">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-xs xl:text-[13px] font-medium text-[#221F1B]">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
@@ -172,9 +172,9 @@ export function Header({ settings, metalRates }: HeaderProps) {
           </nav>
 
           {/* Right: Inline Search Input (Desktop) & Icons */}
-          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
             {/* Desktop Search */}
-            <div className="relative hidden md:block w-52 lg:w-64">
+            <div className="relative hidden md:block w-44 lg:w-44 xl:w-56">
               <form onSubmit={handleSearchSubmit} className="relative">
                 <input
                   type="text"

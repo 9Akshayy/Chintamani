@@ -159,7 +159,7 @@ export function HomeClient({
               onMouseLeave={() => setIsPaused(false)}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative h-[280px] sm:h-[420px] lg:h-[500px] w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-sm"
+              className="relative h-[240px] sm:h-[400px] md:h-[500px] lg:h-[580px] xl:h-[640px] w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-sm"
             >
               {/* Horizontal Sliding Track */}
               <div
@@ -175,7 +175,11 @@ export function HomeClient({
                     <img
                       src={banner.desktopImageUrl}
                       alt={banner.headline}
-                      className="h-full w-full object-cover object-center"
+                      className={`h-full w-full object-cover ${
+                        banner.desktopImageUrl.includes("bride")
+                          ? "object-[50%_15%]"
+                          : "object-center"
+                      }`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
 
