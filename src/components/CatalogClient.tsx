@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { Filter, Grid, List, Search, SlidersHorizontal, X } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Filter, Grid, Layers, List, Search, X } from "lucide-react";
 import type { DemoCategory } from "@/lib/demo-data";
 import type { EnrichedProduct } from "@/lib/store";
 import { ProductCard } from "./ProductCard";
@@ -35,6 +35,7 @@ export function CatalogClient({
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [groupByCategory, setGroupByCategory] = useState(initialCategory === "all");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const [q, setQ] = useState(initialQuery);
@@ -63,7 +64,7 @@ export function CatalogClient({
       if (inStock) params.set("inStock", "true");
       params.set("sort", sort);
       params.set("page", String(page));
-      params.set("limit", "12");
+      params.set("limit", groupByCategory && category === "all" ? "100" : "12");
 
       const res = await fetch(`/api/products?${params.toString()}`, {
         cache: "no-store",
@@ -89,6 +90,7 @@ export function CatalogClient({
     inStock,
     sort,
     page,
+    groupByCategory,
   ]);
 
   useEffect(() => {
@@ -257,6 +259,38 @@ export function CatalogClient({
     </div>
   );
 
+  const categorizedSections = useMemo(() => {
+    const grouped = new Map<string, EnrichedProduct[]>();
+    for (const p of products) {
+      const slug = p.categorySlug || "other";
+      const list = grouped.get(slug) || [];
+      list.push(p);
+      grouped.set(slug, list);
+    }
+
+    const ordered = categories
+      .filter((c) => grouped.has(c.slug))
+      .map((c) => ({
+        slug: c.slug,
+        name: c.name,
+        description: c.description,
+        items: grouped.get(c.slug) || [],
+      }));
+
+    // Include any products whose categorySlug wasn't in `categories`
+    for (const [slug, items] of grouped.entries()) {
+      if (!categories.some((c) => c.slug === slug)) {
+        ordered.push({
+          slug,
+          name: items[0]?.categoryName || "Signature Pieces",
+          description: "Curated fine jewellery pieces.",
+          items,
+        });
+      }
+    }
+    return ordered;
+  }, [products, categories]);
+
   const headerImageMap: Record<string, string> = {
     GOLD: "/images/uk-gold-choker.jpg",
     DIAMOND: "/images/uk-bridal-set.jpg",
@@ -361,6 +395,24 @@ export function CatalogClient({
                 <option value="price_asc">Price: Low to High</option>
                 <option value="price_desc">Price: High to Low</option>
               </select>
+
+              {category === "all" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGroupByCategory((prev) => !prev);
+                    setPage(1);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                    groupByCategory
+                      ? "border-[#221F1B] bg-[#221F1B] text-white"
+                      : "border-[#E2D6C3] bg-white text-[#221F1B] hover:border-[#C59B5F]"
+                  }`}
+                >
+                  <Layers className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">By Category</span>
+                </button>
+              )}
 
               <div className="hidden sm:flex items-center rounded-full border border-[#E2D6C3] bg-white p-0.5">
                 <button
@@ -519,6 +571,75 @@ export function CatalogClient({
             >
               Clear All Filters
             </button>
+          </div>
+        ) : groupByCategory && category === "all" ? (
+          <div className="space-y-12">
+            {/* Quick Section Jump Bar */}
+            {categorizedSections.length > 1 && (
+              <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6F26] shrink-0 mr-1">
+                  Sections:
+                </span>
+                {categorizedSections.map((sec) => (
+                  <a
+                    key={sec.slug}
+                    href={`#section-${sec.slug}`}
+                    className="shrink-0 rounded-full border border-[#E6DAC8] bg-[#FAF7F2] px-3.5 py-1.5 text-xs font-medium text-[#221F1B] hover:border-[#C59B5F] hover:text-[#9A6F26] transition"
+                  >
+                    {sec.name}{" "}
+                    <span className="text-[10px] text-[#6A6258]">({sec.items.length})</span>
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {/* Category-Wise Sections */}
+            {categorizedSections.map((sec) => (
+              <section
+                key={sec.slug}
+                id={`section-${sec.slug}`}
+                className="scroll-mt-28 space-y-5 border-b border-[#EFE8DC] pb-10 last:border-b-0 last:pb-0"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9A6F26]">
+                      Category Collection • {sec.items.length}{" "}
+                      {sec.items.length === 1 ? "Piece" : "Pieces"}
+                    </p>
+                    <h2 className="font-luxury text-2xl sm:text-3xl font-semibold text-[#221F1B]">
+                      {sec.name}
+                    </h2>
+                    {sec.description && (
+                      <p className="mt-0.5 text-xs sm:text-sm text-[#6A6258]">
+                        {sec.description}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCategory(sec.slug);
+                      setPage(1);
+                    }}
+                    className="self-start sm:self-auto rounded-full border border-[#E6DAC8] bg-[#FAF7F2] px-4 py-1.5 text-xs font-semibold text-[#221F1B] hover:border-[#C59B5F] hover:text-[#9A6F26] transition"
+                  >
+                    Focus {sec.name} →
+                  </button>
+                </div>
+
+                <div
+                  className={
+                    viewMode === "grid"
+                      ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"
+                      : "space-y-3 sm:space-y-4"
+                  }
+                >
+                  {sec.items.map((p) => (
+                    <ProductCard key={p.id} product={p} viewMode={viewMode} />
+                  ))}
+                </div>
+              </section>
+            ))}
           </div>
         ) : (
           <>
