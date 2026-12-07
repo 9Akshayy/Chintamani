@@ -21,6 +21,7 @@ import {
   Star,
 } from "lucide-react";
 import { formatINR } from "@/lib/pricing";
+import { useStore } from "./StoreProvider";
 import type {
   DemoBanner,
   DemoCategory,
@@ -97,11 +98,13 @@ export function HomeClient({
   testimonials,
   store,
 }: HomeClientProps) {
+  const { lang } = useStore();
   const [bannerIndex, setBannerIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<string | null>(null);
+  const isMr = lang === "mr";
 
   useEffect(() => {
     if (banners.length <= 1 || isPaused) return;
@@ -159,7 +162,7 @@ export function HomeClient({
               onMouseLeave={() => setIsPaused(false)}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative h-[240px] sm:h-[400px] md:h-[500px] lg:h-[580px] xl:h-[640px] w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-sm"
+              className="relative h-[230px] sm:h-[360px] md:h-[430px] lg:h-[480px] xl:h-[520px] w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-sm border border-[#EFE8DC]"
             >
               {/* Horizontal Sliding Track */}
               <div
@@ -174,45 +177,47 @@ export function HomeClient({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={banner.desktopImageUrl}
-                      alt={banner.headline}
+                      alt={isMr && banner.headlineMr ? banner.headlineMr : banner.headline}
                       className={`h-full w-full object-cover ${
                         banner.desktopImageUrl.includes("bride")
-                          ? "object-[50%_15%]"
+                          ? "object-[50%_14%]"
                           : "object-center"
                       }`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
 
-                    <div className="absolute bottom-7 left-4 right-4 sm:bottom-11 sm:left-10 max-w-xl text-white">
-                      <p className="text-[9px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#F2D399]">
-                        {banner.subtitle}
+                    <div className="absolute bottom-6 left-4 right-4 sm:bottom-9 sm:left-10 max-w-xl text-white">
+                      <p className="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2D399]">
+                        {isMr && banner.subtitleMr ? banner.subtitleMr : banner.subtitle}
                       </p>
                       {idx === 0 ? (
-                        <h1 className="mt-0.5 sm:mt-1 font-luxury text-xl sm:text-3xl md:text-5xl font-semibold leading-tight drop-shadow">
-                          {banner.headline}
+                        <h1 className="mt-0.5 sm:mt-1 font-luxury text-xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight drop-shadow">
+                          {isMr && banner.headlineMr ? banner.headlineMr : banner.headline}
                         </h1>
                       ) : (
-                        <h2 className="mt-0.5 sm:mt-1 font-luxury text-xl sm:text-3xl md:text-5xl font-semibold leading-tight drop-shadow">
-                          {banner.headline}
+                        <h2 className="mt-0.5 sm:mt-1 font-luxury text-xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight drop-shadow">
+                          {isMr && banner.headlineMr ? banner.headlineMr : banner.headline}
                         </h2>
                       )}
                       <p className="mt-1 hidden sm:block text-xs sm:text-sm text-white/90 max-w-md line-clamp-2">
-                        {banner.description}
+                        {isMr && banner.descriptionMr ? banner.descriptionMr : banner.description}
                       </p>
                       <div className="mt-2.5 sm:mt-3.5 flex flex-wrap items-center gap-2">
                         <Link
                           href={banner.ctaLink}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#C59B5F] px-4 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs md:text-sm font-semibold text-white hover:bg-[#A67C42]"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#C59B5F] px-4 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white hover:bg-[#A67C42]"
                         >
-                          {banner.ctaText}
+                          {isMr && banner.ctaTextMr ? banner.ctaTextMr : banner.ctaText}
                           <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                         </Link>
                         {banner.secondaryCtaText && (
                           <Link
                             href={banner.secondaryCtaLink || "/jewellery"}
-                            className="inline-flex items-center rounded-full border border-white/70 bg-black/30 px-4 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs md:text-sm font-semibold text-white backdrop-blur-sm hover:bg-white hover:text-[#221F1B]"
+                            className="inline-flex items-center rounded-full border border-white/70 bg-black/30 px-4 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white backdrop-blur-sm hover:bg-white hover:text-[#221F1B]"
                           >
-                            {banner.secondaryCtaText}
+                            {isMr && banner.secondaryCtaTextMr
+                              ? banner.secondaryCtaTextMr
+                              : banner.secondaryCtaText}
                           </Link>
                         )}
                       </div>
@@ -291,7 +296,7 @@ export function HomeClient({
                   />
                 </div>
                 <span className="mt-1.5 text-[11px] sm:text-xs leading-tight font-medium text-[#221F1B] group-hover:text-[#9A6F26] line-clamp-2">
-                  {cat.name}
+                  {isMr && cat.nameMr ? cat.nameMr : cat.name}
                 </span>
               </Link>
             ))}
@@ -534,56 +539,109 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* SECTION 8: WHY CHOOSE US */}
-      <section className="py-10 sm:py-16 bg-white">
-        <div className="mx-auto max-w-7xl px-3 sm:px-4">
-          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
-            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A67C42]">
-              The Chintamani Promise
-            </p>
-            <h2 className="mt-1 font-luxury text-2xl sm:text-3xl md:text-4xl font-semibold text-[#221F1B]">
-              Why Choose Us?
-            </h2>
+      {/* SECTION 8: BESPOKE CONSULTATIONS & UK-STYLE LUXURY ASSURANCE */}
+      <section className="py-12 sm:py-16 bg-white border-t border-[#EFE8DC]">
+        <div className="mx-auto max-w-7xl px-3 sm:px-4 space-y-12">
+          {/* Split Bespoke & Private Appointment Showcase */}
+          <div className="grid overflow-hidden rounded-3xl border border-[#E6DAC8] bg-[#FAF7F2] md:grid-cols-2 items-stretch shadow-sm">
+            <div className="relative min-h-[240px] sm:min-h-[340px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/hero-temple-heritage.jpg"
+                alt="Bespoke Gold Craftsmanship"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12 space-y-4">
+              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#9A6F26]">
+                {isMr ? "खास वैयक्तिक सेवा" : "Bespoke Atelier & Private Viewing"}
+              </p>
+              <h2 className="font-luxury text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#221F1B] leading-tight">
+                {isMr
+                  ? "तुमच्या स्वप्नातील दागिना आमच्या कारागिरांकडून घडवून घ्या"
+                  : "Co-Create Your Heirloom: Bespoke & Bridal Consultations"}
+              </h2>
+              <p className="text-xs sm:text-sm leading-relaxed text-[#6A6258]">
+                {isMr
+                  ? "लग्नसराईचे वधू संच, अचूक मापाच्या अंगठ्या किंवा जुन्या दागिन्यांचे नूतनीकरण — आमच्या अहिल्यानगर शोरूममध्ये वैयक्तिक सल्लामसलत बुक करा."
+                  : "Collaborate with our master goldsmiths to craft custom bridal sets, tailored ring & bangle sizes, or remodel cherished family gold with complete weight transparency."}
+              </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <a
+                  href={`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(
+                    "Hello Chintamani Jewellers, I would like to book a private showroom / bespoke jewellery consultation."
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#221F1B] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#9A6F26] transition-colors"
+                >
+                  {isMr ? "सल्लामसलत बुक करा" : "Book Private Consultation"}
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <Link
+                  href="/store-locator"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#C59B5F] bg-white px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#221F1B] hover:bg-[#F5EFE6]"
+                >
+                  {isMr ? "शोरूम पत्ता पहा" : "Visit Our Showroom"}
+                </Link>
+              </div>
+            </div>
           </div>
 
-          <div className="grid gap-3.5 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {settings.verifiedTrustBadges
-              .filter((b) => b.verified)
-              .map((badge, idx) => {
-                const Icons = [
-                  Award,
-                  Sparkles,
-                  Gem,
-                  ShieldCheck,
-                  HeartHandshake,
-                  Star,
-                ];
-                const Icon = Icons[idx % Icons.length];
-                return (
-                  <div
-                    key={badge.title}
-                    className="rounded-xl sm:rounded-2xl border border-[#EFE8DC] bg-[#FAF7F2]/60 p-4 sm:p-6"
-                  >
-                    <div className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white border border-[#C59B5F]/40 text-[#A67C42]">
-                      <Icon className="h-5 w-5" />
+          {/* Fine-Line Assurance Bar (UK Luxury Gold House Pattern) */}
+          <div>
+            <div className="text-center max-w-2xl mx-auto mb-7">
+              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#9A6F26]">
+                {isMr ? "चिंतामणी विश्वास" : "The Chintamani Standard"}
+              </p>
+              <h2 className="mt-1 font-luxury text-2xl sm:text-3xl md:text-4xl font-semibold text-[#221F1B]">
+                {isMr ? "आम्हालाच का निवडावे?" : "Crafted on Trust & Transparency"}
+              </h2>
+            </div>
+
+            <div className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+              {settings.verifiedTrustBadges
+                .filter((b) => b.verified)
+                .map((badge, idx) => {
+                  const Icons = [
+                    Award,
+                    Sparkles,
+                    Gem,
+                    ShieldCheck,
+                    HeartHandshake,
+                    Star,
+                  ];
+                  const Icon = Icons[idx % Icons.length];
+                  return (
+                    <div
+                      key={badge.title}
+                      className="rounded-2xl border border-[#E6DAC8] bg-[#FAF7F2]/70 p-5 sm:p-6 transition-colors hover:border-[#C59B5F]"
+                    >
+                      <div className="flex items-start gap-4">
+                        <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white border border-[#C59B5F]/50 text-[#9A6F26]">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <h3 className="font-luxury text-xl font-semibold text-[#221F1B]">
+                            {badge.title}
+                          </h3>
+                          <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#6A6258]">
+                            {badge.description}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                    <h3 className="mt-3 font-luxury text-xl sm:text-2xl font-semibold text-[#221F1B]">
-                      {badge.title}
-                    </h3>
-                    <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#6A6258]">
-                      {badge.description}
-                    </p>
-                  </div>
-                );
-              })}
+                  );
+                })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 9: ABOUT OUR BRAND */}
-      <section className="py-10 sm:py-16 bg-[#FAF7F2]">
-        <div className="mx-auto grid max-w-7xl items-center gap-6 sm:gap-10 px-3 sm:px-4 md:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#EFE8DC] shadow-sm aspect-[16/10] sm:aspect-[4/3]">
+      {/* SECTION 9: ABOUT OUR HERITAGE */}
+      <section className="py-12 sm:py-16 bg-[#F6F1E9] border-y border-[#E6DAC8]">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 sm:gap-12 px-3 sm:px-4 md:grid-cols-2">
+          <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E6DAC8] shadow-sm aspect-[16/10] sm:aspect-[4/3]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/hero-bridal.jpg"
@@ -591,43 +649,51 @@ export function HomeClient({
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="space-y-3 sm:space-y-5">
-            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A67C42]">
-              Our Heritage &amp; Craftsmanship
+          <div className="space-y-4">
+            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#9A6F26]">
+              {isMr ? "आमचा वारसा आणि कारागिरी" : "Our Heritage & Craftsmanship"}
             </p>
             <h2 className="font-luxury text-2xl sm:text-3xl md:text-4xl font-semibold text-[#221F1B]">
-              {settings.aboutHeadline}
+              {isMr
+                ? "सुंदर दागिन्यांद्वारे जपलेल्या अविस्मरणीय आठवणी"
+                : settings.aboutHeadline}
             </h2>
-            <p className="text-xs sm:text-base leading-relaxed text-[#6A6258]">
+            <p className="text-xs sm:text-base leading-relaxed text-[#5C5349]">
               {settings.aboutStory}
             </p>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#221F1B] px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-medium text-white hover:bg-[#A67C42]"
-            >
-              Read More <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="border-l-2 border-[#C59B5F] pl-4 py-1 text-xs sm:text-sm italic text-[#221F1B]">
+              &ldquo;Every ornament carries a transparent weight statement, honest making-charge clarity, and multi-generational care.&rdquo;
+            </div>
+            <div className="pt-1">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#221F1B] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#9A6F26]"
+              >
+                {isMr ? "अधिक वाचा" : "Discover Our Story"}{" "}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 10: CUSTOMER TESTIMONIALS */}
-      <section className="py-10 sm:py-16 bg-white">
+      {/* SECTION 10: PATRON STORIES / TESTIMONIALS */}
+      <section className="py-12 sm:py-16 bg-white">
         <div className="mx-auto max-w-7xl px-3 sm:px-4">
-          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
-            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A67C42]">
-              Patron Stories
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#9A6F26]">
+              {isMr ? "ग्राहकांचा अनुभव" : "Client Reflections"}
             </p>
             <h2 className="mt-1 font-luxury text-2xl sm:text-3xl md:text-4xl font-semibold text-[#221F1B]">
-              Customer Testimonials
+              {isMr ? "ग्राहकांचे अभिप्राय" : "Trusted By Families"}
             </h2>
           </div>
 
-          <div className="grid gap-3.5 sm:gap-6 grid-cols-1 md:grid-cols-3">
+          <div className="grid gap-4 sm:gap-6 grid-cols-1 md:grid-cols-3">
             {testimonials.map((rev) => (
               <div
                 key={rev.id}
-                className="rounded-xl sm:rounded-2xl border border-[#EFE8DC] bg-[#FAF7F2]/50 p-4 sm:p-6 flex flex-col justify-between"
+                className="rounded-2xl border border-[#E6DAC8] bg-[#FAF7F2]/60 p-5 sm:p-7 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-1 text-[#C59B5F]">
@@ -636,21 +702,20 @@ export function HomeClient({
                     ))}
                   </div>
                   {rev.title && (
-                    <h3 className="mt-2 font-luxury text-lg sm:text-xl font-semibold text-[#221F1B]">
+                    <h3 className="mt-3 font-luxury text-xl font-semibold text-[#221F1B]">
                       {rev.title}
                     </h3>
                   )}
-                  <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#6A6258]">
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#5C5349]">
                     &ldquo;{rev.comment}&rdquo;
                   </p>
                 </div>
-                <div className="mt-4 border-t border-[#EFE8DC] pt-2.5 text-xs font-semibold text-[#221F1B]">
-                  {rev.customerName}
+                <div className="mt-5 border-t border-[#E6DAC8] pt-3 flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#221F1B]">
+                    {rev.customerName}
+                  </span>
                   {rev.city && (
-                    <span className="font-normal text-[#6A6258]">
-                      {" "}
-                      • {rev.city}
-                    </span>
+                    <span className="text-[#6A6258]">{rev.city}</span>
                   )}
                 </div>
               </div>
@@ -659,35 +724,35 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* SECTION 11: STORE INFORMATION */}
+      {/* SECTION 11: SHOWROOM & PRIVATE VIEWING */}
       {store && (
-        <section className="py-10 sm:py-16 bg-[#FAF7F2]">
-          <div className="mx-auto grid max-w-7xl gap-6 sm:gap-8 px-3 sm:px-4 md:grid-cols-2 items-center">
-            <div className="space-y-3 sm:space-y-4">
-              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A67C42]">
-                Visit Our Showroom
+        <section className="py-12 sm:py-16 bg-[#FAF7F2] border-t border-[#EFE8DC]">
+          <div className="mx-auto grid max-w-7xl gap-6 sm:gap-10 px-3 sm:px-4 md:grid-cols-2 items-center">
+            <div className="space-y-4">
+              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#9A6F26]">
+                {isMr ? "शोरूमला भेट द्या" : "Flagship Showroom"}
               </p>
               <h2 className="font-luxury text-2xl sm:text-3xl md:text-4xl font-semibold text-[#221F1B]">
                 {store.name}
               </h2>
-              <div className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-[#6A6258]">
-                <p className="flex items-start gap-2">
-                  <MapPin className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#A67C42] mt-0.5" />
+              <div className="space-y-2.5 text-xs sm:text-sm text-[#5C5349]">
+                <p className="flex items-start gap-2.5">
+                  <MapPin className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#9A6F26] mt-0.5" />
                   <span>
                     {store.addressLine}, {store.city}, {store.state} –{" "}
                     {store.pinCode}
                   </span>
                 </p>
-                <p className="flex items-center gap-2">
-                  <Phone className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#A67C42]" />
+                <p className="flex items-center gap-2.5">
+                  <Phone className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#9A6F26]" />
                   <span>{store.phone}</span>
                 </p>
-                <p className="flex items-center gap-2">
-                  <Mail className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#A67C42]" />
+                <p className="flex items-center gap-2.5">
+                  <Mail className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#9A6F26]" />
                   <span>{store.email}</span>
                 </p>
-                <p className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#A67C42]" />
+                <p className="flex items-center gap-2.5">
+                  <Clock className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#9A6F26]" />
                   <span>{store.openingHours}</span>
                 </p>
               </div>
@@ -696,20 +761,21 @@ export function HomeClient({
                   href={store.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#221F1B] px-5 py-2.5 text-xs sm:text-sm font-medium text-white hover:bg-[#A67C42]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#221F1B] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#9A6F26]"
                 >
-                  Get Directions <ArrowRight className="h-4 w-4" />
+                  {isMr ? "दिशा पहा" : "Get Directions"}{" "}
+                  <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link
                   href="/store-locator"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B5F] bg-white px-5 py-2.5 text-xs sm:text-sm font-medium text-[#221F1B] hover:bg-[#FAF7F2]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B5F] bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#221F1B] hover:bg-[#F5EFE6]"
                 >
-                  Store Details
+                  {isMr ? "संपूर्ण माहिती" : "Showroom Details"}
                 </Link>
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#EFE8DC] bg-white shadow-sm h-64 sm:h-80">
+            <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E6DAC8] bg-white shadow-sm h-64 sm:h-80">
               <iframe
                 title={store.name}
                 src={store.mapEmbedUrl}
@@ -722,17 +788,21 @@ export function HomeClient({
         </section>
       )}
 
-      {/* SECTION 12: NEWSLETTER */}
-      <section className="py-10 sm:py-16 bg-white">
+      {/* SECTION 12: NEWSLETTER / INNER CIRCLE */}
+      <section className="py-10 sm:py-14 bg-white border-t border-[#EFE8DC]">
         <div className="mx-auto max-w-3xl px-3 sm:px-4 text-center">
-          <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A67C42]">
-            Private Invitations &amp; Launches
+          <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#9A6F26]">
+            {isMr ? "खास आमंत्रणे व नवीन कलेक्शन" : "Join The Chintamani Inner Circle"}
           </p>
           <h2 className="mt-1 font-luxury text-2xl sm:text-3xl md:text-4xl font-semibold text-[#221F1B]">
-            Stay Updated
+            {isMr
+              ? "आमच्या नवीनतम कलेक्शनबद्दल अपडेट रहा"
+              : "Stay Updated With Our Latest Collections"}
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-[#6A6258]">
-            Receive new collection previews, festive offers, and daily rate highlights.
+            {isMr
+              ? "नवीन डिझाइन्स, सणासुदीच्या ऑफर्स आणि दैनंदिन सोन्याचे दर थेट ईमेलवर मिळवा."
+              : "Receive early previews of seasonal bridal launches, auspicious offers, and daily rate alerts."}
           </p>
           <form
             onSubmit={handleNewsletter}
@@ -743,14 +813,14 @@ export function HomeClient({
               required
               value={newsletterEmail}
               onChange={(e) => setNewsletterEmail(e.target.value)}
-              placeholder="Enter email address"
-              className="flex-1 rounded-full border border-[#EFE8DC] bg-[#FAF7F2] px-4 py-2.5 text-xs sm:text-sm text-[#221F1B] focus:border-[#C59B5F] focus:bg-white focus:outline-none"
+              placeholder={isMr ? "तुमचा ईमेल पत्ता लिहा" : "Enter email address"}
+              className="flex-1 rounded-full border border-[#E2D6C3] bg-[#FAF7F2] px-4 py-2.5 text-xs sm:text-sm text-[#221F1B] focus:border-[#C59B5F] focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-full bg-[#221F1B] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#A67C42]"
+              className="rounded-full bg-[#221F1B] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#9A6F26]"
             >
-              Subscribe
+              {isMr ? "सदस्य व्हा" : "Subscribe"}
             </button>
           </form>
           {newsletterStatus && (

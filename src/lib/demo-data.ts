@@ -86,11 +86,16 @@ export interface DemoBanner {
   id: string;
   title: string;
   subtitle: string;
+  subtitleMr?: string;
   headline: string;
+  headlineMr?: string;
   description: string;
+  descriptionMr?: string;
   ctaText: string;
+  ctaTextMr?: string;
   ctaLink: string;
   secondaryCtaText?: string;
+  secondaryCtaTextMr?: string;
   secondaryCtaLink?: string;
   desktopImageUrl: string;
   mobileImageUrl?: string;
@@ -596,12 +601,18 @@ export const INITIAL_BANNERS: DemoBanner[] = [
     id: "banner-1",
     title: "Royal Bridal Signature 2026",
     subtitle: "CHINTAMANI SIGNATURE ATELIER",
+    subtitleMr: "चिंतामणी सिग्नेचर अ‍ॅटेलिअर",
     headline: "Elegance That Lasts Forever",
+    headlineMr: "कायमस्वरूपी सौंदर्य आणि शाश्वत विश्वास",
     description:
       "Discover exquisite 22KT bridal jewellery collections crafted to celebrate your most precious moments.",
+    descriptionMr:
+      "तुमच्या आयुष्यातील अमूल्य क्षणांसाठी शुद्ध २२ कॅरेट सोन्याचे वधू-दागिने आणि कलात्मक कारागिरी.",
     ctaText: "Explore Collection",
+    ctaTextMr: "कलेक्शन पहा",
     ctaLink: "/collections",
     secondaryCtaText: "Shop Now",
+    secondaryCtaTextMr: "खरेदी करा",
     secondaryCtaLink: "/jewellery",
     desktopImageUrl: "/images/hero-royal-bride.jpg",
     mobileImageUrl: "/images/hero-royal-bride.jpg",
@@ -612,12 +623,18 @@ export const INITIAL_BANNERS: DemoBanner[] = [
     id: "banner-2",
     title: "Sacred Mangalsutra & Kangan",
     subtitle: "22KT GOLD & DIAMOND MANGALSUTRAS",
+    subtitleMr: "२२ कॅरेट सोने आणि डायमंड मंगळसूत्रे",
     headline: "Crafted For Every Sacred Bond",
+    headlineMr: "प्रत्येक पवित्र नात्यासाठी खास घडवणूक",
     description:
       "Traditional vati mangalsutras, filigree kangan bangles, and heirloom jhumkas.",
+    descriptionMr:
+      "पारंपरिक वाटी मंगळसूत्र, नक्षीदार कंगण बांगड्या आणि कलाकुसरीचे झुमके.",
     ctaText: "Shop Mangalsutra",
+    ctaTextMr: "मंगळसूत्र पहा",
     ctaLink: "/jewellery?category=mangalsutra",
     secondaryCtaText: "Shop Bangles",
+    secondaryCtaTextMr: "बांगड्या पहा",
     secondaryCtaLink: "/jewellery?category=bangles",
     desktopImageUrl: "/images/hero-mangalsutra-gold.jpg",
     mobileImageUrl: "/images/hero-mangalsutra-gold.jpg",
@@ -628,12 +645,18 @@ export const INITIAL_BANNERS: DemoBanner[] = [
     id: "banner-3",
     title: "Modern Diamond Edit",
     subtitle: "18KT ROSE & YELLOW GOLD",
+    subtitleMr: "१८ कॅरेट रोझ आणि यलो गोल्ड",
     headline: "Radiance In Every Facet",
+    headlineMr: "प्रत्येक पैलूमध्ये तेजाची झळाळी",
     description:
       "Lightweight everyday diamonds and solitaire rings designed for modern Indian elegance.",
+    descriptionMr:
+      "दररोजच्या वापरासाठी हलके डायमंड दागिने आणि आधुनिक सॉलिटेअर अंगठ्या.",
     ctaText: "Shop Diamonds",
+    ctaTextMr: "डायमंड दागिने",
     ctaLink: "/jewellery/diamond",
     secondaryCtaText: "View All",
+    secondaryCtaTextMr: "सर्व पहा",
     secondaryCtaLink: "/jewellery",
     desktopImageUrl: "/images/hero-diamond.jpg",
     mobileImageUrl: "/images/hero-diamond.jpg",
@@ -644,12 +667,18 @@ export const INITIAL_BANNERS: DemoBanner[] = [
     id: "banner-4",
     title: "Temple Heritage & Bullion",
     subtitle: "22KT TEMPLE GOLD & 24KT COINS",
+    subtitleMr: "२२ कॅरेट टेम्पल गोल्ड आणि २४ कॅरेट नाणी",
     headline: "Timeless Heritage & Purity",
+    headlineMr: "परंपरा आणि शुद्धतेचा अनमोल वारसा",
     description:
       "Handcrafted antique temple necklaces and 999 purity auspicious gold coins.",
+    descriptionMr:
+      "हाताने घडवलेले अँटिक टेम्पल नेकलेस आणि ९९९ शुद्धतेची शुभ सोन्याची नाणी.",
     ctaText: "Explore Gold",
+    ctaTextMr: "सोन्याचे दागिने",
     ctaLink: "/jewellery/gold",
     secondaryCtaText: "Shop Bullion",
+    secondaryCtaTextMr: "नाणी व बुलियन",
     secondaryCtaLink: "/jewellery/bullion",
     desktopImageUrl: "/images/hero-temple-heritage.jpg",
     mobileImageUrl: "/images/hero-temple-heritage.jpg",
@@ -660,12 +689,18 @@ export const INITIAL_BANNERS: DemoBanner[] = [
     id: "banner-5",
     title: "Bridal & Heritage 2026",
     subtitle: "HANDCRAFTED BRIDAL FINERY",
+    subtitleMr: "कलात्मक वधू अलंकार",
     headline: "Timeless Bridal Finery",
+    headlineMr: "अविस्मरणीय सोहळ्यासाठी राजेशाही साज",
     description:
       "Regal Rani Haars, chokers, and matching bridal earrings for unforgettable celebrations.",
+    descriptionMr:
+      "लग्नसराई व सणांसाठी आकर्षक राणी हार, चोकर आणि पारंपरिक कानातले.",
     ctaText: "Explore Bridal",
+    ctaTextMr: "ब्रायडल कलेक्शन",
     ctaLink: "/jewellery?collection=Bridal",
     secondaryCtaText: "Shop Now",
+    secondaryCtaTextMr: "खरेदी करा",
     secondaryCtaLink: "/jewellery",
     desktopImageUrl: "/images/hero-bridal.jpg",
     mobileImageUrl: "/images/hero-bridal.jpg",
