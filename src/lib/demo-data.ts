@@ -707,6 +707,50 @@ export const INITIAL_BANNERS: DemoBanner[] = [
     sortOrder: 5,
     isActive: true,
   },
+  {
+    id: "banner-6",
+    title: "Swiss Atelier Rings 2026",
+    subtitle: "GENEVA & ZURICH PRECISION",
+    subtitleMr: "स्विस शैलीतील विशेष अंगठ्या",
+    headline: "Swiss-Cut Couple & Men's Rings",
+    headlineMr: "पुरुषांच्या हिऱ्याच्या व कपल गोल्ड अंगठ्या",
+    description:
+      "Architectural satin-brushed 22KT couple wedding bands and 18KT men's solitaire diamond signet rings.",
+    descriptionMr:
+      "लग्न व साखरपुड्यासाठी २२ कॅरेट स्विस-फिनिश कपल बँड्स आणि १८ कॅरेट पुरुषांच्या हिऱ्याच्या अंगठ्या.",
+    ctaText: "Explore Swiss Rings",
+    ctaTextMr: "स्विस रिंग्ज पहा",
+    ctaLink: "/jewellery?q=Swiss",
+    secondaryCtaText: "Buy Digital Gold",
+    secondaryCtaTextMr: "डिजिटल गोल्ड",
+    secondaryCtaLink: "/digital-gold",
+    desktopImageUrl: "/images/swiss-couple-gold-rings.jpg",
+    mobileImageUrl: "/images/swiss-couple-gold-rings.jpg",
+    sortOrder: 6,
+    isActive: true,
+  },
+  {
+    id: "banner-7",
+    title: "Royal 22KT Chokers 2026",
+    subtitle: "HERITAGE CHOKERS & JALI ART",
+    subtitleMr: "राजेशाही २२ कॅरेट सुवर्ण चोकर",
+    headline: "Sculpted 22KT Gold Chokers",
+    headlineMr: "नक्षीदार २२ कॅरेट चोकर व हार",
+    description:
+      "Handcrafted 22KT bridal chokers and filigree earrings hallmarked with transparent weight & billing.",
+    descriptionMr:
+      "अचूक वजन व हॉलमार्क शुद्धतेसह घडवलेले २२ कॅरेट वधू चोकर आणि कानातले.",
+    ctaText: "Shop 22KT Gold",
+    ctaTextMr: "२२ कॅरेट सोने",
+    ctaLink: "/jewellery/gold",
+    secondaryCtaText: "View Collections",
+    secondaryCtaTextMr: "कलेक्शन पहा",
+    secondaryCtaLink: "/collections",
+    desktopImageUrl: "/images/uk-gold-choker.jpg",
+    mobileImageUrl: "/images/uk-gold-choker.jpg",
+    sortOrder: 7,
+    isActive: true,
+  },
 ];
 
 export const INITIAL_PRODUCTS: DemoProduct[] = [

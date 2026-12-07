@@ -116,7 +116,7 @@ export function HomeClient({
     if (banners.length <= 1 || isPaused) return;
     const timer = setInterval(() => {
       setBannerIndex((prev) => (prev + 1) % banners.length);
-    }, 4800);
+    }, 1000);
     return () => clearInterval(timer);
   }, [banners.length, isPaused]);
 
