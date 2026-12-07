@@ -188,7 +188,7 @@ export function Header({ settings, metalRates }: HeaderProps) {
           </div>
 
           {/* Center: Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-xs xl:text-[13px] font-medium text-[#221F1B]">
+          <nav className="hidden lg:flex items-center gap-2.5 xl:gap-4 text-[11.5px] xl:text-[13px] font-medium text-[#221F1B]">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
@@ -203,7 +203,7 @@ export function Header({ settings, metalRates }: HeaderProps) {
           {/* Right: Inline Search Input (Desktop) & Icons */}
           <div className="flex items-center gap-2 sm:gap-3.5 pr-1 sm:pr-0 shrink-0">
             {/* Desktop Search */}
-            <div className="relative hidden md:block w-44 lg:w-44 xl:w-56">
+            <div className="relative hidden md:block w-40 lg:w-36 xl:w-52">
               <form onSubmit={handleSearchSubmit} className="relative">
                 <input
                   type="text"

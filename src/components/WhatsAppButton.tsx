@@ -26,7 +26,9 @@ export function WhatsAppButton({
   return (
     <div
       className={`fixed right-3 sm:right-6 z-30 ${
-        isProductPage ? "bottom-32 lg:bottom-6" : "bottom-18 lg:bottom-6"
+        isProductPage
+          ? "bottom-[calc(8.25rem+env(safe-area-inset-bottom,0px))] lg:bottom-6"
+          : "bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:bottom-6"
       }`}
     >
       {open && (

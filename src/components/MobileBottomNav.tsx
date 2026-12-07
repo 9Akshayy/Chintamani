@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Compass, Heart, Home, Search, ShoppingBag } from "lucide-react";
 import { useStore } from "./StoreProvider";
 
@@ -12,6 +12,7 @@ export function MobileBottomNav({
   onSearchClick?: () => void;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { cart, user, setCartOpen } = useStore();
 
   const isHome = pathname === "/";
@@ -49,7 +50,13 @@ export function MobileBottomNav({
         {/* Search */}
         <button
           type="button"
-          onClick={onSearchClick}
+          onClick={() => {
+            if (onSearchClick) {
+              onSearchClick();
+            } else {
+              router.push("/jewellery");
+            }
+          }}
           className="flex flex-col items-center justify-center py-1 text-[#6A6258] hover:text-[#221F1B]"
         >
           <Search className="h-5 w-5" />

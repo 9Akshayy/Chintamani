@@ -270,7 +270,7 @@ export function HomeClient({
                 className="lg:col-span-7 order-1 lg:order-2 relative h-[260px] sm:h-[380px] lg:h-[460px] w-full overflow-hidden rounded-3xl border border-[#E6DAC8] bg-white shadow-sm"
               >
                 <div
-                  className="flex h-full w-full transition-transform duration-700 ease-out"
+                  className="flex h-full w-full transition-transform duration-500 ease-out"
                   style={{ transform: `translateX(-${bannerIndex * 100}%)` }}
                 >
                   {banners.map((banner) => (
