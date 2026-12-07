@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { QuickViewModal } from "@/components/QuickViewModal";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { JewelleryChatbot } from "@/components/JewelleryChatbot";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { RateSideDrawer } from "@/components/RateSideDrawer";
 import { readStore } from "@/lib/store";
@@ -88,6 +89,11 @@ export default function RootLayout({
           <WhatsAppButton
             whatsappNumber={db.settings.whatsappNumber}
             businessName={db.settings.businessName}
+          />
+          <JewelleryChatbot
+            settings={db.settings}
+            rates={db.metalRates}
+            store={db.stores.find((s) => s.isActive) || null}
           />
           <MobileBottomNav />
         </StoreProvider>
