@@ -418,6 +418,103 @@ export function HomeClient({
         </div>
       </section>
 
+      {/* SECTION 3B: SWISS ATELIER — MEN'S DIAMOND & COUPLE GOLD RINGS */}
+      <section className="py-10 sm:py-14 bg-[#FAF7F2] border-b border-[#EFE8DC]">
+        <div className="mx-auto max-w-7xl px-3 sm:px-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 sm:mb-8">
+            <div>
+              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#9A6F26]">
+                {isMr ? "स्विस शैलीतील विशेष अंगठ्या" : "Geneva & Zurich Inspired Precision"}
+              </p>
+              <h2 className="font-luxury text-2xl sm:text-3xl md:text-4xl font-semibold text-[#221F1B]">
+                {isMr
+                  ? "पुरुषांच्या हिऱ्याच्या अंगठ्या व कपल गोल्ड रिंग्ज"
+                  : "Swiss Atelier: Men's Diamond & Couple Gold Rings"}
+              </h2>
+            </div>
+            <Link
+              href="/jewellery?q=Swiss"
+              className="text-xs sm:text-sm font-semibold text-[#9A6F26] hover:text-[#221F1B] inline-flex items-center gap-1"
+            >
+              {isMr ? "स्विस संग्रह पहा" : "View Swiss Edit"}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
+            {/* Men's Diamond Ring Card */}
+            <Link
+              href="/product/geneva-18kt-mens-solitaire-diamond-ring"
+              className="group grid overflow-hidden rounded-3xl border border-[#E6DAC8] bg-white sm:grid-cols-2 items-stretch shadow-sm hover:border-[#C59B5F] transition"
+            >
+              <div className="aspect-[4/3] sm:aspect-auto overflow-hidden bg-[#FAF7F2]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/swiss-mens-diamond-ring.jpg"
+                  alt="Geneva 18KT Men's Solitaire Diamond Ring"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-col justify-between p-5 sm:p-6">
+                <div className="space-y-2">
+                  <span className="inline-block rounded-full bg-[#FAF7F2] border border-[#EFE8DC] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A6F26]">
+                    {isMr ? "१८ कॅरेट हिरे • पुरुष" : "18KT Men's Diamond"}
+                  </span>
+                  <h3 className="font-luxury text-xl sm:text-2xl font-semibold text-[#221F1B] group-hover:text-[#9A6F26]">
+                    {isMr
+                      ? "जिनिव्हा सॉलिटेअर डायमंड रिंग"
+                      : "Geneva Solitaire & Channel Rings"}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[#6A6258]">
+                    {isMr
+                      ? "सॅटिन-ब्रश केलेले १८ कॅरेट सोने आणि फ्लश-सेट IGI प्रमाणित नैसर्गिक हिरे."
+                      : "Architectural satin-brushed 18KT gold with mirror-chamfered bevels and flush-set EF-VVS natural diamonds."}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#221F1B] group-hover:text-[#9A6F26]">
+                  {isMr ? "डिझाईन पहा" : "Inspect Ring"} <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </Link>
+
+            {/* Couple Gold Ring Card */}
+            <Link
+              href="/product/zurich-22kt-swiss-cut-couple-gold-ring-pair"
+              className="group grid overflow-hidden rounded-3xl border border-[#E6DAC8] bg-white sm:grid-cols-2 items-stretch shadow-sm hover:border-[#C59B5F] transition"
+            >
+              <div className="aspect-[4/3] sm:aspect-auto overflow-hidden bg-[#FAF7F2]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/swiss-couple-gold-rings.jpg"
+                  alt="Zurich 22KT Swiss-Cut Couple Gold Ring Pair"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-col justify-between p-5 sm:p-6">
+                <div className="space-y-2">
+                  <span className="inline-block rounded-full bg-[#FAF7F2] border border-[#EFE8DC] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A6F26]">
+                    {isMr ? "२२ कॅरेट कपल बँड्स" : "22KT Couple Gold Pair"}
+                  </span>
+                  <h3 className="font-luxury text-xl sm:text-2xl font-semibold text-[#221F1B] group-hover:text-[#9A6F26]">
+                    {isMr
+                      ? "झुरिच स्विस-कट कपल गोल्ड रिंग्ज"
+                      : "Zurich Swiss-Cut Couple Bands"}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[#6A6258]">
+                    {isMr
+                      ? "लग्न व साखरपुड्यासाठी मॅचिंग हिज अँड हर्स २२ कॅरेट स्विस-फिनिश सुवर्ण बँड्स."
+                      : "Matched His & Hers 22KT comfort-fit wedding bands with satin centers, chamfered rims, and diamond accents."}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#221F1B] group-hover:text-[#9A6F26]">
+                  {isMr ? "जोडी पहा" : "Explore Couple Pair"} <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 4: MAGAZINE BENTO LOOKBOOK & CATEGORY/OCCASION DIRECTORY */}
       <section className="py-10 sm:py-14 bg-white border-b border-[#EFE8DC]">
         <div className="mx-auto max-w-7xl px-3 sm:px-4 space-y-6">
