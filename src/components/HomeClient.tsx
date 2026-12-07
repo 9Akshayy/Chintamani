@@ -47,44 +47,44 @@ interface HomeClientProps {
 const OCCASIONS = [
   { name: "Wedding Collection", subtitle: "Heirloom sets & bridal finery", image: "/images/hero-bridal.jpg" },
   { name: "Bridal Jewellery", subtitle: "Regal chokers, harams & kangan", image: "/images/cat-gold-necklace.jpg" },
-  { name: "Daily Wear", subtitle: "Featherlight gold & diamond staples", image: "/images/cat-mangalsutra.jpg" },
-  { name: "Office Wear", subtitle: "Minimalist rings, studs & chains", image: "/images/hero-diamond.jpg" },
-  { name: "Festive Collection", subtitle: "Auspicious Diwali & Akshaya Tritiya", image: "/images/cat-bangles.jpg" },
-  { name: "Traditional Jewellery", subtitle: "Heritage Maharashtrian karigari", image: "/images/cat-gold-necklace.jpg" },
-  { name: "Anniversary Gifts", subtitle: "Solitaires & eternity bands", image: "/images/cat-gold-rings.jpg" },
-  { name: "Birthday Gifts", subtitle: "Thoughtful keepsakes in gold & silver", image: "/images/hero-diamond.jpg" },
+  { name: "Daily Wear", subtitle: "Featherlight gold & diamond staples", image: "/images/uk-gold-chain.jpg" },
+  { name: "Office Wear", subtitle: "Minimalist rings, pendants & cuffs", image: "/images/uk-diamond-pendant.jpg" },
+  { name: "Festive Collection", subtitle: "Auspicious Diwali & Akshaya Tritiya", image: "/images/uk-gold-earrings.jpg" },
+  { name: "Traditional Jewellery", subtitle: "Heritage Maharashtrian & filigree karigari", image: "/images/cat-bangles.jpg" },
+  { name: "Anniversary Gifts", subtitle: "Solitaires & 950 platinum bands", image: "/images/uk-platinum-band.jpg" },
+  { name: "Birthday Gifts", subtitle: "Thoughtful keepsakes in gold & silver", image: "/images/uk-gold-bracelet.jpg" },
 ];
 
 const FEATURED_COLLECTIONS = [
   {
-    name: "Traditional Gold Collection",
-    desc: "Temple harams, kolhapuri saaj & heritage 22KT craftsmanship.",
+    name: "Jali & Filigree Gold",
+    desc: "Intricate 22KT openwork chandbalis, jhumkas & heritage harams.",
     href: "/jewellery?collection=Traditional",
-    image: "/images/cat-gold-necklace.jpg",
+    image: "/images/uk-gold-earrings.jpg",
   },
   {
-    name: "Diamond Collection",
-    desc: "Brilliant-cut solitaires and 18KT fine diamond creations.",
+    name: "Diamond Solitaires",
+    desc: "Brilliant-cut 18KT solitaire pendants, rings & fine bracelets.",
     href: "/jewellery?collection=Diamond",
-    image: "/images/hero-diamond.jpg",
+    image: "/images/uk-diamond-pendant.jpg",
   },
   {
-    name: "Lightweight Jewellery",
-    desc: "Effortless everyday pieces designed for all-day comfort.",
-    href: "/jewellery?collection=Lightweight",
-    image: "/images/cat-gold-rings.jpg",
+    name: "Italian & Spiga Chains",
+    desc: "22KT herringbone, rope & box chains crafted for everyday poise.",
+    href: "/jewellery?category=gold-chains",
+    image: "/images/uk-gold-chain.jpg",
   },
   {
-    name: "Bridal Collection",
-    desc: "Bespoke bridal sets crafted for your most cherished day.",
+    name: "Bridal & Kangan Edit",
+    desc: "Bespoke bridal sets and hand-carved screw-clasp kangan bangles.",
     href: "/jewellery?collection=Bridal",
-    image: "/images/hero-bridal.jpg",
+    image: "/images/cat-bangles.jpg",
   },
   {
-    name: "Everyday Luxury",
-    desc: "Refined mangalsutras, bracelets, and chains for modern life.",
-    href: "/jewellery?collection=Everyday",
-    image: "/images/cat-mangalsutra.jpg",
+    name: "24KT Bullion & Coins",
+    desc: "999 purity embossed gold & silver coins for auspicious gifting.",
+    href: "/jewellery/bullion",
+    image: "/images/uk-gold-coins.jpg",
   },
 ];
 
@@ -98,7 +98,7 @@ export function HomeClient({
   testimonials,
   store,
 }: HomeClientProps) {
-  const { lang } = useStore();
+  const { lang, setRatesOpen } = useStore();
   const [bannerIndex, setBannerIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
@@ -304,64 +304,99 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* SECTION 2: LIVE GOLD & SILVER RATES */}
-      <section id="live-rates" className="border-b border-[#EFE8DC] bg-white py-8 sm:py-12">
+      {/* SECTION 2: UK-INSPIRED 22KT GOLD EDITORIAL SHOWCASE */}
+      <section className="bg-white py-10 sm:py-14 border-b border-[#EFE8DC]">
         <div className="mx-auto max-w-7xl px-3 sm:px-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3 mb-5 sm:mb-7">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 sm:mb-8">
             <div>
-              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A67C42]">
-                Daily Bullion &amp; Metal Board
+              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#9A6F26]">
+                {isMr ? "विशेष सुवर्ण कलाकृती" : "Signature Craftsmanship"}
               </p>
               <h2 className="font-luxury text-2xl sm:text-3xl md:text-4xl font-semibold text-[#221F1B]">
-                {isMr ? "आजचे सोने, चांदी व प्लॅटिनम दर" : "Today's Metal Rates"}
+                {isMr
+                  ? "ब्रिटिश-भारतीय शैलीतील २२ कॅरेट सुवर्ण संग्रह"
+                  : "Curated 22KT Gold & Fine Diamond Edits"}
               </h2>
             </div>
-            <div className="text-[11px] sm:text-xs text-[#6A6258]">
-              Updated by Admin (Demo Sample) •{" "}
-              {new Date(rates[0]?.updatedAt || Date.now()).toLocaleDateString("en-IN")}
-            </div>
+            <Link
+              href="/collections"
+              className="text-xs sm:text-sm font-semibold text-[#9A6F26] hover:text-[#221F1B] inline-flex items-center gap-1"
+            >
+              {isMr ? "सर्व कलेक्शन पहा" : "Explore All Edits"}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
-          <div className="grid gap-2.5 sm:gap-3.5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-            {rates.map((rate) => {
-              const diff = rate.ratePerGram - rate.previousRatePerGram;
-              return (
-                <div
-                  key={rate.id}
-                  className="rounded-xl sm:rounded-2xl border border-[#EFE8DC] bg-[#FAF7F2]/70 p-3 sm:p-4 transition-colors hover:border-[#C59B5F]"
-                >
-                  <div className="text-[11px] sm:text-xs font-medium text-[#6A6258] truncate">
-                    {rate.label}
-                  </div>
-                  <div className="mt-1 text-base sm:text-xl font-bold text-[#221F1B]">
-                    {formatINR(rate.ratePerGram)}
-                    <span className="text-[10px] sm:text-xs font-normal text-[#6A6258]">
-                      {" "}
-                      /g
-                    </span>
-                  </div>
-                  <div className="mt-1.5 flex items-center justify-between text-[10px] sm:text-[11px]">
-                    {diff > 0 ? (
-                      <span className="inline-flex items-center gap-0.5 font-medium text-emerald-700">
-                        <ArrowUpRight className="h-3 w-3" />+{formatINR(diff)}
-                      </span>
-                    ) : diff < 0 ? (
-                      <span className="inline-flex items-center gap-0.5 font-medium text-red-600">
-                        <ArrowDownRight className="h-3 w-3" />
-                        {formatINR(diff)}
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-0.5 text-[#6A6258]">
-                        <Minus className="h-2.5 w-2.5" /> 0
-                      </span>
-                    )}
-                    <span className="rounded bg-white px-1 py-0.2 text-[9px] text-[#6A6258] border border-[#EFE8DC]">
-                      {rate.isDemo ? "Demo" : rate.source}
-                    </span>
-                  </div>
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-12">
+            {/* Large Left Editorial Card */}
+            <Link
+              href="/jewellery?category=gold-earrings"
+              className="group relative overflow-hidden rounded-2xl border border-[#EFE8DC] md:col-span-6 aspect-[16/10] sm:aspect-[16/11]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/uk-gold-earrings.jpg"
+                alt="22KT Jali Filigree Chandbalis and Jhumkas"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 text-white">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[#F2D399]">
+                  {isMr ? "जाली आणि फिलिग्री कारागिरी" : "22KT Jali & Filigree Art"}
+                </p>
+                <h3 className="mt-1 font-luxury text-2xl sm:text-3xl font-semibold">
+                  {isMr ? "नक्षीदार चांदबाली व झुमके" : "Handcrafted Chandbalis & Jhumkas"}
+                </h3>
+                <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#F2D399]">
+                  {isMr ? "संग्रह पहा" : "Discover Filigree"} <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </Link>
+
+            {/* Right 2-Card Stack */}
+            <div className="grid gap-4 sm:gap-5 md:col-span-6 sm:grid-cols-2">
+              <Link
+                href="/jewellery?category=gold-chains"
+                className="group relative overflow-hidden rounded-2xl border border-[#EFE8DC] aspect-square"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/uk-gold-chain.jpg"
+                  alt="22KT Italian Herringbone and Rope Gold Chains"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <p className="text-[9px] uppercase tracking-[0.18em] text-[#F2D399]">
+                    {isMr ? "इटालियन व स्पिगा चेन्स" : "22KT Herringbone & Rope"}
+                  </p>
+                  <h3 className="mt-0.5 font-luxury text-xl font-semibold">
+                    {isMr ? "सोन्याच्या चेन" : "Contemporary Gold Chains"}
+                  </h3>
                 </div>
-              );
-            })}
+              </Link>
+
+              <Link
+                href="/jewellery?category=bracelets"
+                className="group relative overflow-hidden rounded-2xl border border-[#EFE8DC] aspect-square"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/uk-gold-bracelet.jpg"
+                  alt="22KT Hinged Oval Bangle and Diamond Tennis Bracelet"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <p className="text-[9px] uppercase tracking-[0.18em] text-[#F2D399]">
+                    {isMr ? "कंगण व टेनिस ब्रेसलेट" : "22KT Cuffs & Tennis Edits"}
+                  </p>
+                  <h3 className="mt-0.5 font-luxury text-xl font-semibold">
+                    {isMr ? "ब्रेसलेट व बांगड्या" : "Modern Wristwear"}
+                  </h3>
+                </div>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -539,51 +574,126 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* SECTION 8: BESPOKE CONSULTATIONS & UK-STYLE LUXURY ASSURANCE */}
+      {/* SECTION 8: BESPOKE CONSULTATIONS (LEFT) + LIVE METAL RATES SIDE PANEL (RIGHT) */}
       <section className="py-12 sm:py-16 bg-white border-t border-[#EFE8DC]">
         <div className="mx-auto max-w-7xl px-3 sm:px-4 space-y-12">
-          {/* Split Bespoke & Private Appointment Showcase */}
-          <div className="grid overflow-hidden rounded-3xl border border-[#E6DAC8] bg-[#FAF7F2] md:grid-cols-2 items-stretch shadow-sm">
-            <div className="relative min-h-[240px] sm:min-h-[340px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/hero-temple-heritage.jpg"
-                alt="Bespoke Gold Craftsmanship"
-                className="h-full w-full object-cover"
-              />
+          <div className="grid gap-6 lg:grid-cols-12 items-stretch">
+            {/* Left Side: Bespoke & Private Appointment Showcase */}
+            <div className="lg:col-span-7 grid overflow-hidden rounded-3xl border border-[#E6DAC8] bg-[#FAF7F2] sm:grid-cols-2 items-stretch shadow-sm">
+              <div className="relative min-h-[220px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/hero-temple-heritage.jpg"
+                  alt="Bespoke Gold Craftsmanship"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-6 sm:p-7 space-y-3.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9A6F26]">
+                  {isMr ? "खास वैयक्तिक सेवा" : "Bespoke Atelier"}
+                </p>
+                <h2 className="font-luxury text-2xl sm:text-3xl font-semibold text-[#221F1B] leading-tight">
+                  {isMr
+                    ? "तुमच्या पसंतीचा दागिना घडवून घ्या"
+                    : "Bespoke & Bridal Consultations"}
+                </h2>
+                <p className="text-xs sm:text-sm leading-relaxed text-[#6A6258]">
+                  {isMr
+                    ? "लग्नसराईचे वधू संच आणि कस्टम डिझाइन्ससाठी अहिल्यानगर शोरूममध्ये वैयक्तिक भेट बुक करा."
+                    : "Collaborate with our master goldsmiths for custom bridal sets, tailored sizing, and heirloom redesigns."}
+                </p>
+                <div className="pt-1 flex flex-wrap gap-2">
+                  <a
+                    href={`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(
+                      "Hello Chintamani Jewellers, I would like to book a private showroom / bespoke jewellery consultation."
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#221F1B] px-5 py-2 text-xs font-semibold text-white hover:bg-[#9A6F26]"
+                  >
+                    {isMr ? "सल्लामसलत बुक करा" : "Book Consultation"}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                  <Link
+                    href="/store-locator"
+                    className="inline-flex items-center rounded-full border border-[#C59B5F] bg-white px-4 py-2 text-xs font-semibold text-[#221F1B] hover:bg-[#F5EFE6]"
+                  >
+                    {isMr ? "शोरूम पहा" : "Showroom"}
+                  </Link>
+                </div>
+              </div>
             </div>
-            <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12 space-y-4">
-              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#9A6F26]">
-                {isMr ? "खास वैयक्तिक सेवा" : "Bespoke Atelier & Private Viewing"}
-              </p>
-              <h2 className="font-luxury text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#221F1B] leading-tight">
-                {isMr
-                  ? "तुमच्या स्वप्नातील दागिना आमच्या कारागिरांकडून घडवून घ्या"
-                  : "Co-Create Your Heirloom: Bespoke & Bridal Consultations"}
-              </h2>
-              <p className="text-xs sm:text-sm leading-relaxed text-[#6A6258]">
-                {isMr
-                  ? "लग्नसराईचे वधू संच, अचूक मापाच्या अंगठ्या किंवा जुन्या दागिन्यांचे नूतनीकरण — आमच्या अहिल्यानगर शोरूममध्ये वैयक्तिक सल्लामसलत बुक करा."
-                  : "Collaborate with our master goldsmiths to craft custom bridal sets, tailored ring & bangle sizes, or remodel cherished family gold with complete weight transparency."}
-              </p>
-              <div className="pt-2 flex flex-wrap gap-3">
-                <a
-                  href={`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(
-                    "Hello Chintamani Jewellers, I would like to book a private showroom / bespoke jewellery consultation."
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#221F1B] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#9A6F26] transition-colors"
-                >
-                  {isMr ? "सल्लामसलत बुक करा" : "Book Private Consultation"}
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-                <Link
-                  href="/store-locator"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#C59B5F] bg-white px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#221F1B] hover:bg-[#F5EFE6]"
-                >
-                  {isMr ? "शोरूम पत्ता पहा" : "Visit Our Showroom"}
-                </Link>
+
+            {/* Right Side: Compact Daily Bullion & Metal Rate Side Board */}
+            <div
+              id="live-rates"
+              className="lg:col-span-5 rounded-3xl border border-[#E6DAC8] bg-[#FAF7F2] p-5 sm:p-6 flex flex-col justify-between shadow-sm"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 border-b border-[#E6DAC8] pb-3">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9A6F26]">
+                      {isMr ? "दैनंदिन सुवर्ण दर फलक" : "Daily Metal Board"}
+                    </p>
+                    <h2 className="font-luxury text-2xl font-semibold text-[#221F1B]">
+                      {isMr ? "आजचे सोने व चांदी दर" : "Today's Metal Rates"}
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setRatesOpen(true)}
+                    className="rounded-full border border-[#C59B5F] bg-white px-3 py-1 text-[11px] font-semibold text-[#9A6F26] hover:bg-[#C59B5F] hover:text-white transition"
+                  >
+                    {isMr ? "सविस्तर पहा" : "Side Panel"}
+                  </button>
+                </div>
+
+                <div className="mt-3 divide-y divide-[#EFE8DC]">
+                  {rates.map((rate) => {
+                    const diff = rate.ratePerGram - rate.previousRatePerGram;
+                    return (
+                      <div
+                        key={rate.id}
+                        className="flex items-center justify-between py-2 text-xs"
+                      >
+                        <div>
+                          <span className="font-semibold text-[#221F1B]">
+                            {rate.label}
+                          </span>
+                          <span className="ml-1.5 rounded bg-white px-1.5 py-0.5 text-[9px] text-[#6A6258] border border-[#EFE8DC]">
+                            {rate.isDemo ? "Demo" : rate.source}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          {diff > 0 ? (
+                            <span className="inline-flex items-center text-[11px] font-medium text-emerald-700">
+                              <ArrowUpRight className="h-3 w-3" />+{formatINR(diff)}
+                            </span>
+                          ) : diff < 0 ? (
+                            <span className="inline-flex items-center text-[11px] font-medium text-red-600">
+                              <ArrowDownRight className="h-3 w-3" />
+                              {formatINR(diff)}
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center text-[11px] text-[#6A6258]">
+                              <Minus className="h-2.5 w-2.5" />
+                            </span>
+                          )}
+                          <span className="font-bold text-sm text-[#221F1B] w-20 text-right">
+                            {formatINR(rate.ratePerGram)}/g
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-3 pt-2 border-t border-[#E6DAC8] text-[10px] text-[#6A6258] flex items-center justify-between">
+                <span>Admin Manual / Demo Rates</span>
+                <span>
+                  {new Date(rates[0]?.updatedAt || Date.now()).toLocaleDateString("en-IN")}
+                </span>
               </div>
             </div>
           </div>

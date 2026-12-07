@@ -71,6 +71,8 @@ interface StoreContextValue {
   setLang: (lang: "en" | "mr") => void;
   cartOpen: boolean;
   setCartOpen: (open: boolean) => void;
+  ratesOpen: boolean;
+  setRatesOpen: (open: boolean) => void;
   quickViewProduct: EnrichedProduct | null;
   setQuickViewProduct: (p: EnrichedProduct | null) => void;
   refreshCart: () => Promise<void>;
@@ -114,6 +116,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserSessionUI | null>(null);
   const [lang, setLang] = useState<"en" | "mr">("en");
   const [cartOpen, setCartOpen] = useState(false);
+  const [ratesOpen, setRatesOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] =
     useState<EnrichedProduct | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -244,6 +247,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setLang,
         cartOpen,
         setCartOpen,
+        ratesOpen,
+        setRatesOpen,
         quickViewProduct,
         setQuickViewProduct,
         refreshCart,

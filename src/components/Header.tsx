@@ -33,7 +33,7 @@ const NAV_LINKS = [
 ];
 
 export function Header({ settings, metalRates }: HeaderProps) {
-  const { cart, user, lang, setLang, setCartOpen } = useStore();
+  const { cart, user, lang, setLang, setCartOpen, setRatesOpen } = useStore();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -42,7 +42,6 @@ export function Header({ settings, metalRates }: HeaderProps) {
   const [searching, setSearching] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
 
-  const gold24k = metalRates.find((r) => r.metalKey === "GOLD_24KT");
   const gold22k = metalRates.find((r) => r.metalKey === "GOLD_22KT");
 
   useEffect(() => {
@@ -82,41 +81,35 @@ export function Header({ settings, metalRates }: HeaderProps) {
         mobileOpen ? "z-50" : "z-40"
       } w-full bg-[#FAF7F2] shadow-sm`}
     >
-      {/* Top Gold Gradient Rate Bar */}
+      {/* Top Luxury Announcement & Side Rate Drawer Trigger */}
       <div className="bg-gradient-to-r from-[#7A5110] via-[#A97822] to-[#6B4309] text-white text-[10.5px] sm:text-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 py-1.5 sm:py-2">
-          {/* Rate display */}
-          <div className="flex items-center gap-1.5 font-medium min-w-0">
-            <Link href="/#live-rates" className="hover:underline flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
-              <span className="font-semibold hidden sm:inline">Gold Rate Today:</span>
-              <span className="font-semibold sm:hidden">Gold:</span>
-              {gold24k && (
-                <span>
-                  24K {formatINR(gold24k.ratePerGram * 10)}
-                  <span className="hidden sm:inline">/10g</span>
-                </span>
-              )}
-              {gold24k && gold22k && <span className="opacity-70">|</span>}
-              {gold22k && (
-                <span>
-                  22K {formatINR(gold22k.ratePerGram * 10)}
-                  <span className="hidden sm:inline">/10g</span>
-                </span>
-              )}
-              {gold22k?.isDemo && (
-                <span className="hidden sm:inline rounded bg-white/20 px-1 py-0.2 text-[9px]">
-                  Demo
-                </span>
-              )}
-            </Link>
+          <div className="flex items-center gap-2 font-medium truncate">
+            <span className="truncate">
+              {lang === "mr"
+                ? "संपूर्ण भारतात विमाकृत डिलिव्हरी • पारदर्शक वजन व घडणावळ"
+                : settings.freeShippingEnabled
+                  ? `Complimentary Insured Delivery Above ${formatINR(settings.freeShippingThreshold)} • Transparent Weight & Making`
+                  : settings.announcementBarText}
+            </span>
           </div>
 
-          {/* Quick links & Language Switcher */}
+          {/* Quick links & Side Rate Drawer Button */}
           <div className="flex items-center gap-2.5 sm:gap-4 font-medium shrink-0">
-            <Link href="/store-locator" className="hover:underline hidden sm:inline">
+            <button
+              type="button"
+              onClick={() => setRatesOpen(true)}
+              className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold hover:bg-white/25 transition"
+            >
+              <span>
+                {lang === "mr" ? "आजचे दर" : "Live Rates"}
+                {gold22k ? ` • 22K ${formatINR(gold22k.ratePerGram)}/g` : ""}
+              </span>
+            </button>
+            <Link href="/store-locator" className="hover:underline hidden md:inline">
               Store Locator
             </Link>
-            <Link href="/contact" className="hover:underline hidden sm:inline">
+            <Link href="/contact" className="hover:underline hidden md:inline">
               Contact
             </Link>
             <button

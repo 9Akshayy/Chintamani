@@ -8,6 +8,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { QuickViewModal } from "@/components/QuickViewModal";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { RateSideDrawer } from "@/components/RateSideDrawer";
 import { readStore } from "@/lib/store";
 
 const cormorant = Cormorant_Garamond({
@@ -82,6 +83,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer settings={db.settings} />
           <CartDrawer />
+          <RateSideDrawer rates={db.metalRates} />
           <QuickViewModal whatsappNumber={db.settings.whatsappNumber} />
           <WhatsAppButton
             whatsappNumber={db.settings.whatsappNumber}
