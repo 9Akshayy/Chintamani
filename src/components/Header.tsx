@@ -172,7 +172,7 @@ export function Header({ settings, metalRates }: HeaderProps) {
           </nav>
 
           {/* Right: Inline Search Input (Desktop) & Icons */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3.5 pr-1 sm:pr-0 shrink-0">
             {/* Desktop Search */}
             <div className="relative hidden md:block w-44 lg:w-44 xl:w-56">
               <form onSubmit={handleSearchSubmit} className="relative">
@@ -309,7 +309,7 @@ export function Header({ settings, metalRates }: HeaderProps) {
               <div className="relative">
                 <ShoppingCart className="h-5 w-5" />
                 {cart.itemCount > 0 && (
-                  <span className="absolute -right-2 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#9A6F26] text-[10px] font-bold text-white">
+                  <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#9A6F26] text-[10px] font-bold text-white">
                     {cart.itemCount}
                   </span>
                 )}

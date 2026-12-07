@@ -186,16 +186,16 @@ export function HomeClient({
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
 
-                    <div className="absolute bottom-6 left-4 right-4 sm:bottom-9 sm:left-10 max-w-xl text-white">
+                    <div className="absolute bottom-6 left-4 right-4 sm:bottom-9 sm:left-16 sm:right-16 max-w-xl text-white">
                       <p className="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2D399]">
                         {isMr && banner.subtitleMr ? banner.subtitleMr : banner.subtitle}
                       </p>
                       {idx === 0 ? (
-                        <h1 className="mt-0.5 sm:mt-1 font-luxury text-xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight drop-shadow">
+                        <h1 className="mt-0.5 sm:mt-1 font-luxury text-xl sm:text-3xl md:text-4xl font-semibold leading-tight drop-shadow">
                           {isMr && banner.headlineMr ? banner.headlineMr : banner.headline}
                         </h1>
                       ) : (
-                        <h2 className="mt-0.5 sm:mt-1 font-luxury text-xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight drop-shadow">
+                        <h2 className="mt-0.5 sm:mt-1 font-luxury text-xl sm:text-3xl md:text-4xl font-semibold leading-tight drop-shadow">
                           {isMr && banner.headlineMr ? banner.headlineMr : banner.headline}
                         </h2>
                       )}
@@ -313,7 +313,7 @@ export function HomeClient({
                 Daily Bullion &amp; Metal Board
               </p>
               <h2 className="font-luxury text-2xl sm:text-3xl md:text-4xl font-semibold text-[#221F1B]">
-                Today&apos;s Metal Rates
+                {isMr ? "आजचे सोने, चांदी व प्लॅटिनम दर" : "Today's Metal Rates"}
               </h2>
             </div>
             <div className="text-[11px] sm:text-xs text-[#6A6258]">
@@ -374,7 +374,7 @@ export function HomeClient({
               Curated Categories
             </p>
             <h2 className="mt-1 font-luxury text-2xl sm:text-3xl md:text-4xl font-semibold text-[#221F1B]">
-              Shop By Category
+              {isMr ? "विभागानुसार खरेदी करा" : "Shop By Category"}
             </h2>
           </div>
 
@@ -389,12 +389,12 @@ export function HomeClient({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={cat.imageUrl}
-                    alt={cat.name}
+                    alt={isMr && cat.nameMr ? cat.nameMr : cat.name}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="mt-2 sm:mt-3 font-luxury text-sm sm:text-lg font-semibold text-[#221F1B] group-hover:text-[#A67C42] truncate">
-                  {cat.name}
+                  {isMr && cat.nameMr ? cat.nameMr : cat.name}
                 </div>
               </Link>
             ))}
