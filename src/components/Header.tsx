@@ -28,6 +28,7 @@ const NAV_LINKS = [
   { label: "Gold", labelMr: "सोने", href: "/jewellery/gold" },
   { label: "Platinum", labelMr: "प्लॅटिनम", href: "/jewellery/platinum" },
   { label: "Silver", labelMr: "चांदी", href: "/jewellery/silver" },
+  { label: "Digital Gold", labelMr: "डिजिटल गोल्ड", href: "/digital-gold" },
   { label: "Bullions", labelMr: "बुलियन", href: "/jewellery/bullion" },
   { label: "Collections", labelMr: "कलेक्शन", href: "/collections" },
 ];

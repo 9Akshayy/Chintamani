@@ -699,6 +699,13 @@ export function HomeClient({
                   <ArrowRight className="h-3.5 w-3.5" />
                 </a>
                 <Link
+                  href="/digital-gold"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#9A6F26] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#7A5110]"
+                >
+                  {isMr ? "डिजिटल गोल्ड खरेदी करा" : "Buy 24KT Digital Gold"}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
                   href="/gold-saving-scheme"
                   className="inline-flex items-center rounded-full border border-[#C59B5F] bg-[#FAF7F2] px-5 py-2.5 text-xs font-semibold text-[#221F1B] hover:bg-[#EFE8DC]"
                 >
