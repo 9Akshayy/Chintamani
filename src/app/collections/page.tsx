@@ -4,34 +4,40 @@ import { ArrowRight } from "lucide-react";
 
 const COLLECTIONS = [
   {
-    name: "Traditional Gold Collection",
-    desc: "Temple necklaces, kangan bangles, and heritage Maharashtrian designs in 22KT gold.",
-    image: "/images/cat-gold-necklace.jpg",
+    name: "Jali & Filigree Gold",
+    desc: "22KT openwork chandbalis, jhumkas, and heritage temple designs.",
+    image: "/images/uk-gold-earrings.jpg",
     href: "/jewellery?collection=Traditional",
   },
   {
-    name: "Diamond Collection",
-    desc: "Solitaire rings, diamond bracelets, and modern 18KT fine jewellery.",
-    image: "/images/hero-diamond.jpg",
+    name: "Diamond Solitaires",
+    desc: "Solitaire rings, diamond pendants, and modern 18KT fine jewellery.",
+    image: "/images/uk-diamond-pendant.jpg",
     href: "/jewellery?collection=Diamond",
   },
   {
     name: "Bridal Collection",
     desc: "Complete bridal sets crafted for weddings and auspicious ceremonies.",
-    image: "/images/hero-bridal.jpg",
+    image: "/images/hero-royal-bride.jpg",
     href: "/jewellery?collection=Bridal",
   },
   {
-    name: "Lightweight Jewellery",
-    desc: "Graceful, comfortable pieces for daily elegance and gifting.",
-    image: "/images/cat-gold-rings.jpg",
-    href: "/jewellery?collection=Lightweight",
+    name: "Italian & Spiga Chains",
+    desc: "22KT herringbone, rope, and box chains crafted for everyday poise.",
+    image: "/images/uk-gold-chain.jpg",
+    href: "/jewellery?category=gold-chains",
   },
   {
-    name: "Everyday Luxury",
-    desc: "Modern mangalsutras, chains, and platinum bands for effortless style.",
-    image: "/images/cat-mangalsutra.jpg",
-    href: "/jewellery?collection=Everyday",
+    name: "Modern Wristwear",
+    desc: "22KT hinged oval cuffs, kangan bangles, and diamond tennis bracelets.",
+    image: "/images/uk-gold-bracelet.jpg",
+    href: "/jewellery?category=bracelets",
+  },
+  {
+    name: "950 Platinum & Bullion",
+    desc: "950 Platinum eternity bands and 24KT 999 purity investment coins.",
+    image: "/images/uk-platinum-band.jpg",
+    href: "/jewellery/platinum",
   },
 ];
 

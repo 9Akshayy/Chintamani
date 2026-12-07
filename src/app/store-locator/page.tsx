@@ -18,6 +18,15 @@ export default function StoreLocatorPage() {
           </h1>
         </div>
 
+        <div className="overflow-hidden rounded-3xl border border-[#EFE8DC] aspect-[16/7]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/uk-showroom.jpg"
+            alt="Chintamani Jewellers Flagship Showroom Interior"
+            className="h-full w-full object-cover"
+          />
+        </div>
+
         <div className="space-y-8">
           {db.stores.map((s) => (
             <div
